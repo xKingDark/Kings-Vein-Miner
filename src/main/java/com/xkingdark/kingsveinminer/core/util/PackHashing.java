@@ -1,4 +1,4 @@
-package com.xkingdark.kingsveinminer.helpers;
+package com.xkingdark.kingsveinminer.core.util;
 
 import net.minecraft.server.packs.resources.Resource;
 
@@ -14,8 +14,10 @@ public class PackHashing {
             }
 
             MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
+
             byte[] buffer = new byte[8192];
             int read;
+
             while ((read = input.read(buffer)) != -1) {
                 sha1.update(buffer, 0, read);
             }
@@ -25,16 +27,17 @@ public class PackHashing {
         catch (Exception e) {
             return null;
         }
-    };
+    }
 
     public static String toHex(byte[] digest) {
         StringBuilder sb = new StringBuilder();
+
         for (byte b : digest) {
             sb.append(String.format("%02x", b));
         }
 
         return sb.toString();
-    };
+    }
 
     public static UUID calculateUUID(byte[] sha1) {
         long msb = 0, lsb = 0;
@@ -48,5 +51,5 @@ public class PackHashing {
         }
 
         return new UUID(msb, lsb);
-    };
-};
+    }
+}

@@ -1,11 +1,12 @@
 package com.xkingdark.kingsveinminer;
 
-import com.xkingdark.kingsveinminer.helpers.PackHashing;
-import com.xkingdark.kingsveinminer.helpers.Registry;
-import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import com.xkingdark.kingsveinminer.core.util.PackHashing;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.ClientboundResourcePackPushPacket;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,12 +19,14 @@ public class Main implements ModInitializer {
     
     @Override
     public void onInitialize() {
+
         LOGGER.info("Version: {}", BuildInfo.VERSION);
         LOGGER.info("Branch: {}", BuildInfo.BRANCH);
         LOGGER.info("Commit hash: {}", BuildInfo.COMMIT_HASH);
         LOGGER.info("Build ID: {}", BuildInfo.BUILD_ID);
 
         byte[] digest = PackHashing.computePackHash();
+
         if (digest != null) {
             String packHash = PackHashing.toHex(digest);
             UUID packUUID = PackHashing.calculateUUID(digest);
@@ -39,12 +42,8 @@ public class Main implements ModInitializer {
                     Optional.of(Component.literal("King's Vein Miner resources"))
                 );
 
-                handler.player.connection.send(packet);
+                sender.sendPacket(packet);
             });
-        };
-
-        Registry.initialize();
-    };
-
-
-};
+        }
+    }
+}

@@ -15,6 +15,7 @@
     "entrypoints": {
         "main": [ "com.xkingdark.kingsveinminer.Main" ]
     },
+    "mixins": [ "xkingdark.mixins.json" ],
     "depends": {
         "fabricloader": ">=${loader_version}",
         "minecraft": "${minecraft_version}"
