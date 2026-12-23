@@ -35,6 +35,11 @@ public class Main implements ModInitializer {
             LOGGER.info("Resource pack UUID: {}", packUUID);
 
             ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+                // The singleplayer host already has these assets from the mod itself.
+                if (server.isSingleplayerOwner(handler.player.nameAndId())) {
+                    return;
+                }
+
                 ClientboundResourcePackPushPacket packet = new ClientboundResourcePackPushPacket(
                     packUUID,
                     "https://raw.githubusercontent.com/xKingDark/Kings-Vein-Miner/" + BuildInfo.COMMIT_HASH + "/src/main/resources/resourcepacks/kings-vein-miner.zip",
